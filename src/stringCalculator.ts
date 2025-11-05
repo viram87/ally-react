@@ -1,13 +1,16 @@
 export function add(numbers: string): number {
   if (!numbers) return 0;
 
-  let delimiter = /[,\n]/;
-  let numberString = numbers;
+  // Convert literal \n to actual newline characters for user input
+  const processedNumbers = numbers.replace(/\\n/g, '\n');
 
-  if (numbers.startsWith('//')) {
-    const delimiterEndIndex = numbers.indexOf('\n');
-    const delimiterSection = numbers.substring(2, delimiterEndIndex);
-    numberString = numbers.substring(delimiterEndIndex + 1);
+  let delimiter = /[,\n]/;
+  let numberString = processedNumbers;
+
+  if (processedNumbers.startsWith('//')) {
+    const delimiterEndIndex = processedNumbers.indexOf('\n');
+    const delimiterSection = processedNumbers.substring(2, delimiterEndIndex);
+    numberString = processedNumbers.substring(delimiterEndIndex + 1);
 
     if (delimiterSection.startsWith('[')) {
       const delimiters = delimiterSection.match(/\[([^\]]+)\]/g);
