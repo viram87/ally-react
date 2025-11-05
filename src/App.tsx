@@ -40,16 +40,41 @@ const App = () => {
   };
 
   return (
-    <main
-      style={{
-        padding: '2rem',
-        maxWidth: '800px',
-        margin: '0 auto',
-        backgroundColor: '#ffffff',
-        color: '#000000',
-        fontFamily: 'system-ui, -apple-system, sans-serif',
-      }}>
-      <img
+    <>
+      {/* Skip link for keyboard navigation - WCAG 2.4.1 */}
+      <a
+        href='#main-content'
+        style={{
+          position: 'absolute',
+          left: '-9999px',
+          zIndex: 999,
+          padding: '1rem',
+          backgroundColor: '#000000',
+          color: '#ffffff',
+          textDecoration: 'none',
+          fontWeight: 'bold',
+        }}
+        onFocus={(e) => {
+          e.currentTarget.style.left = '0';
+          e.currentTarget.style.top = '0';
+        }}
+        onBlur={(e) => {
+          e.currentTarget.style.left = '-9999px';
+        }}>
+        Skip to main content
+      </a>
+
+      <main
+        id='main-content'
+        style={{
+          padding: '2rem',
+          maxWidth: '800px',
+          margin: '0 auto',
+          backgroundColor: '#ffffff',
+          color: '#000000',
+          fontFamily: 'system-ui, -apple-system, sans-serif',
+        }}>
+        <img
         src='https://images.unsplash.com/photo-1594352161389-11756265d1b5?q=80&w=2574&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
         alt='Calculator with mathematical symbols and numbers displayed on a dark background'
         width={600}
@@ -215,7 +240,8 @@ const App = () => {
           <strong>Error:</strong> {error}
         </div>
       )}
-    </main>
+      </main>
+    </>
   );
 };
 
